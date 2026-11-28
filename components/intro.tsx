@@ -33,7 +33,7 @@ export default function Intro() {
           >
             <Image
               src={profileImg}
-              alt="Aneesh Grover portrait"
+              alt="Aneesh Grover, Computer Science student at the University of Toledo"
               quality="95"
               priority={true}
               className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
