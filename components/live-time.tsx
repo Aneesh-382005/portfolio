@@ -24,7 +24,7 @@ function formatDate(date: Date, timeZone: string) {
 }
 
 export default function LiveTime() {
-  const [now, setNow] = useState<Date>(new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   const visitorTimezone = useMemo(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -32,12 +32,15 @@ export default function LiveTime() {
   );
 
   useEffect(() => {
+    setNow(new Date());
     const interval = setInterval(() => {
       setNow(new Date());
     }, 15000);
 
     return () => clearInterval(interval);
   }, []);
+
+  if (!now) return null;
 
   const sameTimezone = visitorTimezone === OWNER_TIMEZONE;
 
