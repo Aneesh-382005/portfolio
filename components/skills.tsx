@@ -30,10 +30,10 @@ export default function Skills() {
       className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
     >
       <SectionHeading>What I build for</SectionHeading>
-      <div className="grid gap-4 text-left sm:grid-cols-3">
+      <div className="flex flex-wrap justify-center gap-4 text-left">
         {skillsData.map((group, index) => (
           <motion.div
-            className="rounded-2xl border border-black/5 bg-gray-100 p-6 dark:border-white/10 dark:bg-white/5"
+            className="w-full flex-none rounded-2xl border border-black/5 bg-gray-100 p-6 dark:border-white/10 dark:bg-white/5 sm:w-[18rem]"
             key={group.heading}
             variants={fadeInAnimationVariants}
             initial="initial"

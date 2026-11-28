@@ -74,24 +74,25 @@ export default function Project({
           </ul>
         </div>
 
-        <Image
-          src={imageUrl}
-          alt={title}
-          quality={95}
-          sizes="(min-width: 640px) 28.25rem, 0px"
-          className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
-        transition 
+        <div
+          className="absolute hidden sm:block top-8 right-8 w-[45%] aspect-[16/10] rounded-lg shadow-2xl overflow-hidden
+        transition
         group-hover:scale-[1.04]
-        group-hover:-translate-x-3
-        group-hover:translate-y-3
         group-hover:-rotate-2
 
-        group-even:group-hover:translate-x-3
-        group-even:group-hover:translate-y-3
         group-even:group-hover:rotate-2
 
-        group-even:right-[initial] group-even:-left-40"
-        />
+        group-even:right-[initial] group-even:left-8"
+        >
+          <Image
+            src={imageUrl}
+            alt={`Screenshot of ${title}`}
+            fill
+            quality={95}
+            sizes="(min-width: 640px) 28.25rem, 0px"
+            className="object-cover"
+          />
+        </div>
       </section>
     </motion.div>
   );
