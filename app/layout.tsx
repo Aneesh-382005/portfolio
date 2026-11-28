@@ -17,10 +17,6 @@ const title = "Aneesh Grover | Software Engineer & University of Toledo CS Stude
 const description =
   "Aneesh Grover is a Computer Science student at the University of Toledo and a software engineer building backend systems, dev infrastructure, MCP servers, and AI agents.";
 
-// ProfilePage + Person structured data: establishes "Aneesh Grover" as a
-// distinct entity so search engines stop treating the name as a misspelling of
-// someone else. ProfilePage is a Google-supported type, so Search Console
-// validates it under "Profile page".
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -52,6 +48,7 @@ const jsonLd = {
       "https://github.com/Aneesh-382005",
       "https://www.linkedin.com/in/aneesh-grover/",
       "https://devpost.com/Aneesh-382005",
+      "https://dev.to/aneeshgrover",
     ],
   },
 };

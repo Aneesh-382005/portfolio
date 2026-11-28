@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
   const headers = new Headers(res.headers);
   headers.set('Content-Type', 'application/pdf');
   headers.set('Content-Disposition', 'inline; filename="Aneesh_Grover_Resume.pdf"');
+  headers.set('Link', '<https://www.aneeshgrover.me/Aneesh_Grover_Resume.pdf>; rel="canonical"');
 
   return new NextResponse(res.body, { status: res.status, headers });
 }
