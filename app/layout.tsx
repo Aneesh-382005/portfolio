@@ -17,35 +17,43 @@ const title = "Aneesh Grover | Software Engineer & University of Toledo CS Stude
 const description =
   "Aneesh Grover is a Computer Science student at the University of Toledo and a software engineer building backend systems, dev infrastructure, MCP servers, and AI agents.";
 
-// Person structured data: establishes "Aneesh Grover" as a distinct entity so
-// search engines stop treating the name as a misspelling of someone else.
+// ProfilePage + Person structured data: establishes "Aneesh Grover" as a
+// distinct entity so search engines stop treating the name as a misspelling of
+// someone else. ProfilePage is a Google-supported type, so Search Console
+// validates it under "Profile page".
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${siteUrl}/#person`,
-  name: "Aneesh Grover",
+  "@type": "ProfilePage",
+  "@id": `${siteUrl}/#profilepage`,
   url: siteUrl,
-  image: `${siteUrl}/profile.jpeg`,
-  jobTitle: "Software Engineer",
-  description,
-  worksFor: { "@type": "Organization", name: "EventPin, Inc." },
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "University of Toledo",
-    url: "https://www.utoledo.edu",
+  name: title,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: "Aneesh Grover",
+    url: siteUrl,
+    image: `${siteUrl}/profile.jpeg`,
+    jobTitle: "Software Engineer",
+    description,
+    worksFor: { "@type": "Organization", name: "EventPin, Inc." },
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Toledo",
+      url: "https://www.utoledo.edu",
+    },
+    knowsAbout: [
+      "Backend engineering",
+      "Distributed systems",
+      "Developer infrastructure",
+      "Model Context Protocol (MCP)",
+      "AI agents",
+    ],
+    sameAs: [
+      "https://github.com/Aneesh-382005",
+      "https://www.linkedin.com/in/aneesh-grover/",
+      "https://devpost.com/Aneesh-382005",
+    ],
   },
-  knowsAbout: [
-    "Backend engineering",
-    "Distributed systems",
-    "Developer infrastructure",
-    "Model Context Protocol (MCP)",
-    "AI agents",
-  ],
-  sameAs: [
-    "https://github.com/Aneesh-382005",
-    "https://www.linkedin.com/in/aneesh-grover/",
-    "https://devpost.com/Aneesh-382005",
-  ],
 };
 
 export const metadata: Metadata = {
